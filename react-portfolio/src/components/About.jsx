@@ -5,26 +5,26 @@ function About() {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef(null);
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-        }
-      },
-      { threshold: 0.1 },
-    );
+useEffect(() => {
+  const currentRef = sectionRef.current;
 
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
+  if (!currentRef) return;
 
-    return () => {
-      if (sectionRef.current) {
-        observer.unobserve(sectionRef.current);
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      if (entry.isIntersecting) {
+        setIsVisible(true);
       }
-    };
-  }, []);
+    },
+    { threshold: 0.2 }
+  );
+
+  observer.observe(currentRef);
+
+  return () => {
+    observer.unobserve(currentRef);
+  };
+}, []);
 
   const stats = [
     { number: "Fresher", label: "Years Experience" },
